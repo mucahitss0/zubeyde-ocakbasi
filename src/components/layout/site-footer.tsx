@@ -1,14 +1,9 @@
 import Link from "next/link";
-import { Instagram, Facebook, MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import type { BranchRow, SiteSettingsRow } from "@/types/app";
-import {
-  DAY_KEYS,
-  DAY_NAMES_TR,
-  formatDayHoursLabel,
-  getIstanbulParts,
-  parseWeeklyHours,
-} from "@/lib/hours";
+import { parseWeeklyHours } from "@/lib/hours";
 import { formatPhoneTR, telHref, waLink } from "@/lib/phone";
+import { OpeningHoursList } from "@/components/layout/opening-hours-list";
 
 export function SiteFooter({
   settings,
@@ -20,7 +15,6 @@ export function SiteFooter({
   const brandName = settings?.brand_name || "Zübeyde Ocakbaşı";
   const slogan = settings?.slogan || "Közün başında, geleneğin izinde.";
   const hours = branch ? parseWeeklyHours(branch.opening_hours) : null;
-  const { isoDow } = getIstanbulParts();
   const fullAddress = [branch?.address, branch?.district, branch?.city]
     .filter(Boolean)
     .join(", ");
@@ -74,7 +68,11 @@ export function SiteFooter({
                 aria-label="Instagram"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-line text-ink hover:border-ink hover:bg-stone"
               >
-                <Instagram className="h-4 w-4" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-4 w-4" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
               </a>
             ) : null}
             {settings?.facebook_url ? (
@@ -85,7 +83,9 @@ export function SiteFooter({
                 aria-label="Facebook"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-line text-ink hover:border-ink hover:bg-stone"
               >
-                <Facebook className="h-4 w-4" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-4 w-4" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
               </a>
             ) : null}
             {settings?.tiktok_url ? (
@@ -107,27 +107,7 @@ export function SiteFooter({
             Çalışma Saatleri
           </p>
           {hours ? (
-            <dl className="mt-3 space-y-1.5 text-sm">
-              {DAY_KEYS.map((key) => {
-                const isToday = key === isoDow;
-                return (
-                  <div
-                    key={key}
-                    className={`flex justify-between gap-4 rounded-[4px] px-2 py-1 ${
-                      isToday ? "bg-stone font-medium text-ink" : "text-muted-foreground"
-                    }`}
-                  >
-                    <dt>
-                      {DAY_NAMES_TR[key]}
-                      {isToday ? " (Bugün)" : ""}
-                    </dt>
-                    <dd className="tabular-nums">
-                      {formatDayHoursLabel(hours[key])}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
+            <OpeningHoursList hours={hours} variant="footer" />
           ) : (
             <p className="mt-3 text-sm text-muted-foreground">
               Çalışma saatleri yakında eklenecektir.

@@ -65,7 +65,6 @@ export async function updateBrandAssetAction(
   if (!parsed.success) return zodErrorResult(parsed.error);
 
   const { kind, path } = parsed.data;
-  const col = kind === "logo" ? "logo_path" : "favicon_path";
 
   const { data: current } = await auth.supabase
     .from("site_settings")
@@ -78,9 +77,12 @@ export async function updateBrandAssetAction(
     await auth.supabase.storage.from("brand").remove([oldPath]);
   }
 
+  const updateData =
+    kind === "logo" ? { logo_path: path } : { favicon_path: path };
+
   const { error } = await auth.supabase
     .from("site_settings")
-    .update({ [col]: path })
+    .update(updateData)
     .eq("id", 1);
 
   if (error) return { ok: false, message: error.message };

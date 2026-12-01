@@ -20,7 +20,7 @@ export async function getSiteSettings(): Promise<Result<SiteSettingsRow | null>>
 
   const supabase = createPublicClient();
   if (!supabase) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return { ok: false, error: MISSING_ENV_MSG };
   }
 
@@ -32,14 +32,14 @@ export async function getSiteSettings(): Promise<Result<SiteSettingsRow | null>>
       .maybeSingle();
 
     if (error) {
-      cacheLife("seconds");
+      cacheLife("minutes");
       return { ok: false, error: error.message };
     }
 
     cacheLife("days");
     return { ok: true, data };
   } catch (err) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Site ayarları yüklenemedi.",
@@ -53,7 +53,7 @@ export async function getPrimaryBranch(): Promise<Result<BranchRow | null>> {
 
   const supabase = createPublicClient();
   if (!supabase) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return { ok: false, error: MISSING_ENV_MSG };
   }
 
@@ -65,14 +65,14 @@ export async function getPrimaryBranch(): Promise<Result<BranchRow | null>> {
       .maybeSingle();
 
     if (error) {
-      cacheLife("seconds");
+      cacheLife("minutes");
       return { ok: false, error: error.message };
     }
 
     cacheLife("days");
     return { ok: true, data };
   } catch (err) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Şube bilgileri yüklenemedi.",
@@ -88,7 +88,7 @@ export async function getClosedDays(
 
   const supabase = createPublicClient();
   if (!supabase) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return { ok: false, error: MISSING_ENV_MSG };
   }
 
@@ -104,14 +104,14 @@ export async function getClosedDays(
 
     const { data, error } = await query;
     if (error) {
-      cacheLife("seconds");
+      cacheLife("minutes");
       return { ok: false, error: error.message };
     }
 
     cacheLife("days");
     return { ok: true, data: data ?? [] };
   } catch (err) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Kapalı günler yüklenemedi.",
@@ -125,7 +125,7 @@ export async function getMenus(): Promise<Result<MenuWithVersion[]>> {
 
   const supabase = createPublicClient();
   if (!supabase) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return { ok: false, error: MISSING_ENV_MSG };
   }
 
@@ -137,7 +137,7 @@ export async function getMenus(): Promise<Result<MenuWithVersion[]>> {
       .order("sort_order", { ascending: true });
 
     if (menusErr) {
-      cacheLife("seconds");
+      cacheLife("minutes");
       return { ok: false, error: menusErr.message };
     }
 
@@ -154,7 +154,7 @@ export async function getMenus(): Promise<Result<MenuWithVersion[]>> {
         .in("id", versionIds);
 
       if (verErr) {
-        cacheLife("seconds");
+        cacheLife("minutes");
         return { ok: false, error: verErr.message };
       }
 
@@ -173,7 +173,7 @@ export async function getMenus(): Promise<Result<MenuWithVersion[]>> {
     cacheLife("days");
     return { ok: true, data: combined };
   } catch (err) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Menüler yüklenemedi.",
@@ -187,7 +187,7 @@ export async function getGallery(): Promise<Result<GalleryImageRow[]>> {
 
   const supabase = createPublicClient();
   if (!supabase) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return { ok: false, error: MISSING_ENV_MSG };
   }
 
@@ -199,14 +199,14 @@ export async function getGallery(): Promise<Result<GalleryImageRow[]>> {
       .order("created_at", { ascending: true });
 
     if (error) {
-      cacheLife("seconds");
+      cacheLife("minutes");
       return { ok: false, error: error.message };
     }
 
     cacheLife("days");
     return { ok: true, data: data ?? [] };
   } catch (err) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Galeri yüklenemedi.",
@@ -220,7 +220,7 @@ export async function getTables(): Promise<Result<RestaurantTableRow[]>> {
 
   const supabase = createPublicClient();
   if (!supabase) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return { ok: false, error: MISSING_ENV_MSG };
   }
 
@@ -232,14 +232,14 @@ export async function getTables(): Promise<Result<RestaurantTableRow[]>> {
       .order("sort_order", { ascending: true });
 
     if (error) {
-      cacheLife("seconds");
+      cacheLife("minutes");
       return { ok: false, error: error.message };
     }
 
     cacheLife("days");
     return { ok: true, data: data ?? [] };
   } catch (err) {
-    cacheLife("seconds");
+    cacheLife("minutes");
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Masalar yüklenemedi.",

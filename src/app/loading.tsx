@@ -1,5 +1,5 @@
-import { StorefrontSkeleton } from "@/components/states/store-states";
+import { PageSkeleton } from "@/components/states/store-states";
 
 export default function Loading() {
-  return <StorefrontSkeleton />;
+  return <PageSkeleton />;
 }

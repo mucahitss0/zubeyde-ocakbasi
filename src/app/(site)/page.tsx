@@ -11,16 +11,13 @@ import {
 } from "@/lib/queries/site";
 import { publicUrl } from "@/lib/storage";
 import {
-  DAY_KEYS,
-  DAY_NAMES_TR,
-  formatDayHoursLabel,
-  getIstanbulParts,
   getOpeningHoursSpecification,
   isOpenNow,
   parseWeeklyHours,
 } from "@/lib/hours";
 import { formatPhoneTR, telHref, waLink } from "@/lib/phone";
 import { Badge } from "@/components/ui/badge";
+import { OpeningHoursList } from "@/components/layout/opening-hours-list";
 
 async function LiveOpenStatus() {
   await connection();
@@ -83,7 +80,6 @@ async function HomeContent() {
     featuredGallery.length > 0 ? featuredGallery : gallery.slice(0, 6);
 
   const hours = branch ? parseWeeklyHours(branch.opening_hours) : null;
-  const { isoDow } = getIstanbulParts();
   const fullAddress = [branch?.address, branch?.district, branch?.city]
     .filter(Boolean)
     .join(", ");
@@ -252,27 +248,7 @@ async function HomeContent() {
               </Suspense>
             </div>
             {hours ? (
-              <dl className="divide-y divide-line rounded-[6px] border border-line bg-paper p-4 text-sm">
-                {DAY_KEYS.map((key) => {
-                  const isToday = key === isoDow;
-                  return (
-                    <div
-                      key={key}
-                      className={`flex justify-between gap-4 py-2 ${
-                        isToday ? "font-medium text-brand" : "text-ink"
-                      }`}
-                    >
-                      <dt>
-                        {DAY_NAMES_TR[key]}
-                        {isToday ? " (Bugün)" : ""}
-                      </dt>
-                      <dd className="tabular-nums">
-                        {formatDayHoursLabel(hours[key])}
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
+              <OpeningHoursList hours={hours} variant="card" />
             ) : (
               <p className="text-sm text-muted-foreground">
                 Saat bilgileri yönetim panelinden eklenecektir.

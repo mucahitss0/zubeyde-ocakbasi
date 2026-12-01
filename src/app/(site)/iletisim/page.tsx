@@ -2,15 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import { getPrimaryBranch, getSiteSettings } from "@/lib/queries/site";
-import {
-  DAY_KEYS,
-  DAY_NAMES_TR,
-  formatDayHoursLabel,
-  getIstanbulParts,
-  parseWeeklyHours,
-} from "@/lib/hours";
+import { parseWeeklyHours } from "@/lib/hours";
 import { formatPhoneTR, telHref, waLink } from "@/lib/phone";
 import { PageSkeleton } from "@/components/states/store-states";
+import { OpeningHoursList } from "@/components/layout/opening-hours-list";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -26,7 +21,6 @@ async function ContactContent() {
   const branch = branchRes.ok ? branchRes.data : null;
 
   const hours = branch ? parseWeeklyHours(branch.opening_hours) : null;
-  const { isoDow } = getIstanbulParts();
   const fullAddress = [branch?.address, branch?.district, branch?.city]
     .filter(Boolean)
     .join(", ");
@@ -97,31 +91,11 @@ async function ContactContent() {
         </div>
 
         {hours ? (
-          <div className="rounded-[6px] border border-line bg-paper p-6">
-            <h2 className="mb-3 font-serif text-2xl text-ink">
+          <div className="space-y-3">
+            <h2 className="font-serif text-2xl text-ink">
               Çalışma Saatleri
             </h2>
-            <dl className="divide-y divide-line text-sm">
-              {DAY_KEYS.map((key) => {
-                const isToday = key === isoDow;
-                return (
-                  <div
-                    key={key}
-                    className={`flex justify-between py-2 ${
-                      isToday ? "font-medium text-brand" : "text-ink"
-                    }`}
-                  >
-                    <dt>
-                      {DAY_NAMES_TR[key]}
-                      {isToday ? " (Bugün)" : ""}
-                    </dt>
-                    <dd className="tabular-nums">
-                      {formatDayHoursLabel(hours[key])}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
+            <OpeningHoursList hours={hours} variant="card" />
           </div>
         ) : null}
       </div>
