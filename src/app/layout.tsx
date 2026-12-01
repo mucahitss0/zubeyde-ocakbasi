@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "@/components/ui/sonner";
-import { CartProvider } from "@/lib/cart/cart-store";
-import { CartSheet } from "@/components/cart/cart-sheet";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
+import { getSiteSettings } from "@/lib/queries/site";
+import { publicUrl } from "@/lib/storage";
 import "./globals.css";
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
@@ -19,26 +19,50 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
 });
 
-export const metadata: Metadata = {
-  title: { default: "ATELIER VERA", template: "%s — ATELIER VERA" },
-  description:
-    "Minimalist giyim ve günlük aksesuarlar. ATELIER VERA — test mağazası.",
-};
+function getMetadataBase(): URL {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL;
+  if (raw) {
+    try {
+      return new URL(raw);
+    } catch {
+      // fall through
+    }
+  }
+  return new URL("http://localhost:3200");
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const res = await getSiteSettings();
+  const settings = res.ok ? res.data : null;
+  const brandName = settings?.brand_name || "Zübeyde Ocakbaşı";
+  const description =
+    settings?.seo_description ||
+    settings?.about_short ||
+    "Közün başında, geleneğin izinde. Güncel menü ve online rezervasyon.";
+  const faviconUrl = publicUrl("brand", settings?.favicon_path);
+
+  return {
+    metadataBase: getMetadataBase(),
+    title: {
+      default: brandName,
+      template: `%s — ${brandName}`,
+    },
+    description,
+    ...(faviconUrl ? { icons: { icon: faviconUrl } } : {}),
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="tr"
-      className={`${instrument.variable} ${jakarta.variable} h-full`}
+      className={`${fraunces.variable} ${jakarta.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
-        <CartProvider>
-          <SiteHeader />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <SiteFooter />
-          <CartSheet />
-          <Toaster position="bottom-right" />
-        </CartProvider>
+        {children}
+        <Toaster position="bottom-right" />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

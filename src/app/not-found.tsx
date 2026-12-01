@@ -11,15 +11,23 @@ export default function NotFound() {
         Sayfa bulunamadı
       </h1>
       <p className="mt-4 max-w-md text-sm text-muted-foreground">
-        Aradığınız ürün veya sayfa kaldırılmış ya da adresi değişmiş olabilir.
+        Aradığınız sayfa kaldırılmış, taşınmış veya adresi hatalı olabilir.
       </p>
-      <Button
-        variant="outline"
-        className="mt-8 rounded-[2px] border-ink px-6 py-5 text-xs uppercase tracking-[0.08em] hover:bg-ink hover:text-paper"
-        render={<Link href="/" />}
-      >
-        Koleksiyona Dön
-      </Button>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Button
+          className="min-h-[44px] rounded-[6px] bg-brand px-6 text-xs uppercase tracking-[0.08em] text-white hover:bg-ink"
+          render={<Link href="/menu" />}
+        >
+          Menüyü Gör
+        </Button>
+        <Button
+          variant="outline"
+          className="min-h-[44px] rounded-[6px] border-ink px-6 text-xs uppercase tracking-[0.08em] hover:bg-ink hover:text-paper"
+          render={<Link href="/" />}
+        >
+          Ana Sayfaya Dön
+        </Button>
+      </div>
     </div>
   );
 }
