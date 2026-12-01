@@ -19,6 +19,9 @@ export async function updateSession(request: NextRequest) {
 
   if (!url || !key) {
     if (isAdminArea && !isLogin) {
+      if (pathname.startsWith("/admin/raporlar/export")) {
+        return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
+      }
       const redirectUrl = request.nextUrl.clone();
       redirectUrl.pathname = "/admin/giris";
       redirectUrl.search = "";
@@ -68,6 +71,9 @@ export async function updateSession(request: NextRequest) {
       }
     }
     if (!isAdmin) {
+      if (pathname.startsWith("/admin/raporlar/export")) {
+        return NextResponse.json({ error: "Yetkisiz erişim." }, { status: 401 });
+      }
       const redirectUrl = request.nextUrl.clone();
       redirectUrl.pathname = "/admin/giris";
       redirectUrl.search = "";

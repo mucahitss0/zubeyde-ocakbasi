@@ -92,10 +92,10 @@ export async function createReservationAction(
       p_client_hash: hash,
       p_guest_name: d.guestName,
       p_phone: d.phone,
-      p_email: d.email ?? null,
+      p_email: d.email ?? "",
       p_party_size: d.partySize,
       p_reserved_at: reservedAt,
-      p_area: d.area ?? null,
+      p_area: d.area ?? "",
       p_note: d.note,
       p_consent: true,
     });
