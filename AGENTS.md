@@ -5,7 +5,7 @@
 - **GitHub Deposu:** `mucahitss0/zubeyde-ocakbasi` (`https://github.com/mucahitss0/zubeyde-ocakbasi`, private)
 - **Supabase Project Ref:** `pgkurysxpwysqdpsqdmi` (`jztnpumssnhnirwkfhfw` bu projeye ait DEĞİLDİR, kesinlikle dokunma)
 - **Supabase URL:** `https://pgkurysxpwysqdpsqdmi.supabase.co`
-- **Vercel Projesi:** `BEKLEMEDE` (hedef: `zubeyde-ocakbasi`; `prj_BCjebBIXFVU59qorc5cHdKvg3waN` atelier-vera'ya aittir, kesinlikle dokunma)
+- **Vercel Projesi:** `zubeyde-ocakbasi` (`prj_FfECHReN6yPt1KFSYl2QK7E2cout`, `https://zubeyde-ocakbasi.vercel.app`; `prj_BCjebBIXFVU59qorc5cHdKvg3waN` atelier-vera'ya aittir, kesinlikle dokunma)
 - **Alan Adı:** Henüz yok
 - **Portlar:** Geliştirme `3200`, E2E test `3299`
 
