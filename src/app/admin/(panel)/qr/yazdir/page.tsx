@@ -20,7 +20,7 @@ async function QrPrintLoader() {
   const svg = await QRCode.toString(`${origin}/q/menu`, {
     type: "svg",
     margin: 2,
-    color: { dark: "#0A233F", light: "#FFFFFF" },
+    color: { dark: "#1E344D", light: "#FFFFFF" },
   });
 
   return (

@@ -159,7 +159,7 @@ async function StatusLoader({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp</span>

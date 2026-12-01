@@ -211,7 +211,7 @@ export function ReviewForm({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="google-review-btn"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
               >
                 <span>Google&apos;da Yorum Yap</span>
                 <ExternalLink className="h-4 w-4" />
@@ -431,7 +431,7 @@ export function ReviewForm({
         type="submit"
         disabled={isPending}
         data-testid="rev-submit"
-        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863] sm:w-auto sm:px-10"
+        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B] sm:w-auto sm:px-10"
       >
         {isPending
           ? "Gönderiliyor..."

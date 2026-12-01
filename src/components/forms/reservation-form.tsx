@@ -335,7 +335,7 @@ export function ReservationForm({
         type="submit"
         disabled={isPending || slots.length === 0 || isOverLimit}
         data-testid="res-submit"
-        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863] sm:w-auto sm:px-10"
+        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B] sm:w-auto sm:px-10"
       >
         {isPending
           ? "Gönderiliyor..."

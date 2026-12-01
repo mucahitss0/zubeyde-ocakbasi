@@ -163,7 +163,7 @@ export function GalleryClient({
             onChange={(e) => setDefaultAlt(e.target.value)}
           />
         </div>
-        <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-brand px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]">
+        <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-brand px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]">
           <Upload className="h-4 w-4" />
           <span>{uploading ? "Yükleniyor..." : "Fotoğraf Yükle (Çoklu)"}</span>
           <input
@@ -315,7 +315,7 @@ export function GalleryClient({
                             router.refresh();
                           })
                         }
-                        className="bg-ink text-xs text-white transition-colors hover:bg-[#133863]"
+                        className="bg-ink text-xs text-white transition-colors hover:bg-[#2B486B]"
                       >
                         Kaydet
                       </Button>

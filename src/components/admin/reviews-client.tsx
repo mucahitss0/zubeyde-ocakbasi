@@ -391,7 +391,7 @@ export function ReviewsClient({
                       size="sm"
                       disabled={isPending}
                       onClick={() => saveReview(r)}
-                      className="h-9 rounded-[6px] bg-ink px-4 text-xs text-white transition-colors hover:bg-[#133863]"
+                      className="h-9 rounded-[6px] bg-ink px-4 text-xs text-white transition-colors hover:bg-[#2B486B]"
                     >
                       Kaydet
                     </Button>

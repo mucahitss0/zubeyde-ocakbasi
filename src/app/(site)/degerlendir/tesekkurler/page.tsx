@@ -41,7 +41,7 @@ async function ThanksContent({ searchParams }: { searchParams: SearchParams }) {
             href={googleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
           >
             <span>Google&apos;da Paylaş</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -52,7 +52,7 @@ async function ThanksContent({ searchParams }: { searchParams: SearchParams }) {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/menu"
-          className="inline-flex min-h-[44px] items-center rounded-[6px] bg-brand px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] bg-brand px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
         >
           Menüye Dön
         </Link>

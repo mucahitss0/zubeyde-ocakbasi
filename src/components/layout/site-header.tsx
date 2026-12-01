@@ -37,7 +37,7 @@ export function SiteHeader({
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-6 md:px-12">
         <Link
           href="/"
-          className="flex min-h-[44px] items-center gap-3 font-sans text-xl font-bold tracking-[-0.01em] text-ink transition-colors hover:text-gold md:text-2xl"
+          className="flex min-h-[44px] items-center gap-3 font-sans text-xl font-bold tracking-[-0.01em] text-ink transition-colors hover:text-brand-soft md:text-2xl"
         >
           {logoUrl ? (
             <Image
@@ -81,7 +81,7 @@ export function SiteHeader({
         <div className="flex items-center gap-3">
           <Link
             href="/rezervasyon"
-            className="hidden min-h-[44px] items-center rounded-[6px] bg-brand px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863] md:inline-flex"
+            className="hidden min-h-[44px] items-center rounded-[6px] bg-brand px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B] md:inline-flex"
           >
             Rezervasyon Yap
           </Link>
@@ -130,7 +130,7 @@ export function SiteHeader({
                 <Link
                   href="/rezervasyon"
                   onClick={() => setOpen(false)}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-[6px] bg-brand px-5 text-xs font-medium uppercase tracking-[0.08em] text-white hover:bg-[#133863]"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-[6px] bg-brand px-5 text-xs font-medium uppercase tracking-[0.08em] text-white hover:bg-[#2B486B]"
                 >
                   Rezervasyon Yap
                 </Link>

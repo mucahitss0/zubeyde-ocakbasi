@@ -40,7 +40,7 @@ export function SiteFooter({
                 <Phone className="h-4 w-4 shrink-0 text-brand" />
                 <a
                   href={telHref(branch.phone)}
-                  className="hover:text-gold"
+                  className="hover:text-brand-soft"
                 >
                   {formatPhoneTR(branch.phone)}
                 </a>
@@ -51,7 +51,7 @@ export function SiteFooter({
                 <Mail className="h-4 w-4 shrink-0 text-brand" />
                 <a
                   href={`mailto:${settings.contact_email}`}
-                  className="hover:text-gold"
+                  className="hover:text-brand-soft"
                 >
                   {settings.contact_email}
                 </a>
@@ -122,32 +122,32 @@ export function SiteFooter({
             </p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/menu" className="text-ink hover:text-gold">
+                <Link href="/menu" className="text-ink hover:text-brand-soft">
                   Menü
                 </Link>
               </li>
               <li>
-                <Link href="/rezervasyon" className="text-ink hover:text-gold">
+                <Link href="/rezervasyon" className="text-ink hover:text-brand-soft">
                   Rezervasyon
                 </Link>
               </li>
               <li>
-                <Link href="/degerlendir" className="text-ink hover:text-gold">
+                <Link href="/degerlendir" className="text-ink hover:text-brand-soft">
                   Görüş &amp; Değerlendirme
                 </Link>
               </li>
               <li>
-                <Link href="/hakkimizda" className="text-ink hover:text-gold">
+                <Link href="/hakkimizda" className="text-ink hover:text-brand-soft">
                   Hakkımızda
                 </Link>
               </li>
               <li>
-                <Link href="/iletisim" className="text-ink hover:text-gold">
+                <Link href="/iletisim" className="text-ink hover:text-brand-soft">
                   İletişim
                 </Link>
               </li>
               <li>
-                <Link href="/kvkk" className="text-ink hover:text-gold">
+                <Link href="/kvkk" className="text-ink hover:text-brand-soft">
                   KVKK Aydınlatma Metni
                 </Link>
               </li>

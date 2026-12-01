@@ -29,7 +29,7 @@ async function AboutContent() {
   return (
     <div className="max-w-3xl space-y-6">
       {settings?.slogan ? (
-        <p className="font-sans text-xl font-semibold text-gold md:text-2xl">
+        <p className="font-sans text-xl font-semibold text-brand-soft md:text-2xl">
           {settings.slogan}
         </p>
       ) : null}
@@ -39,7 +39,7 @@ async function AboutContent() {
       <div className="flex flex-wrap gap-4 pt-4">
         <Link
           href="/menu"
-          className="inline-flex min-h-[44px] items-center rounded-[6px] bg-brand px-6 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] bg-brand px-6 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
         >
           Menüyü Gör
         </Link>

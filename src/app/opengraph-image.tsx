@@ -15,9 +15,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          backgroundColor: "#0A233F",
-          color: "#FFFFFF",
-          border: "12px solid #8A7638",
+          backgroundColor: "#243B55",
+          color: "#F8FAFC",
+          border: "12px solid #355172",
         }}
       >
         <div
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
             fontSize: 22,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#D4BE7A",
+            color: "#B9C7D6",
           }}
         >
           OCAKBAŞI &amp; MEZE SOFRASI

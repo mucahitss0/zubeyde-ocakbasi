@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
             type="submit"
             disabled={isPending}
             data-testid="admin-login-submit"
-            className="h-11 w-full rounded-[6px] bg-ink text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+            className="h-11 w-full rounded-[6px] bg-ink text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
           >
             {isPending ? "Doğrulanıyor..." : "Giriş Yap"}
           </Button>

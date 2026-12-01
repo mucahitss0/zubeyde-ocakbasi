@@ -28,7 +28,7 @@ export function QrPrintClient({
         <Button
           type="button"
           onClick={() => window.print()}
-          className="min-h-[44px] gap-2 rounded-[6px] bg-brand px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
+          className="min-h-[44px] gap-2 rounded-[6px] bg-brand px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2B486B]"
         >
           <Printer className="h-4 w-4" />
           <span>Yazdır (A6 Kartlar)</span>

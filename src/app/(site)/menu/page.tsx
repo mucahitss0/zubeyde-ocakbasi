@@ -57,7 +57,7 @@ export default function MenuPage() {
       <div className="fixed inset-x-0 bottom-14 z-30 flex justify-center px-4 md:bottom-6 md:pointer-events-none">
         <Link
           href="/degerlendir"
-          className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:border-[#133863] hover:bg-[#133863]"
+          className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:border-[#2B486B] hover:bg-[#2B486B]"
         >
           <MessageSquareHeart className="h-4 w-4" />
           <span>Deneyiminizi Değerlendirin</span>
