@@ -52,7 +52,9 @@ export function QrHubClient({
 
           <div className="space-y-4">
             <Link
-              href="/menu"
+              href="/menu/gor"
+              target="_blank"
+              rel="noopener noreferrer"
               data-testid="qr-choice-menu"
               className="group flex w-full items-center justify-between gap-4 rounded-[6px] border border-brand/40 bg-paper p-6 text-left transition-colors hover:border-brand hover:bg-stone"
             >
@@ -65,7 +67,7 @@ export function QrHubClient({
                     Menüyü Gör
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    Güncel menü PDF kataloglarımızı tam boyutta ayrı sayfada açın.
+                    Güncel menü PDF&apos;ini doğrudan yeni sekmede tam ekran görüntüleyin.
                   </p>
                 </div>
               </div>
@@ -119,7 +121,9 @@ export function QrHubClient({
             </Button>
 
             <Link
-              href="/menu"
+              href="/menu/gor"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-ink hover:text-brand"
             >
               <BookOpen className="h-4 w-4" />

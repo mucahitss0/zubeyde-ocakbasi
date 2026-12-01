@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { Download, FileText } from "lucide-react";
+import Link from "next/link";
+import { FileText, Maximize2 } from "lucide-react";
 import type { MenuWithVersion } from "@/types/app";
 import { publicUrl } from "@/lib/storage";
 
 /**
  * Renders all active PDF menus stacked vertically (`alt alta`) at full width
- * (`tam boyut`), with full-resolution page images and a direct PDF button.
+ * (`tam boyut`), with full-resolution page images and a new-tab fullscreen link.
  */
 export function MenuViewer({ menus }: { menus: MenuWithVersion[] }) {
   const validMenus = menus.filter(
@@ -35,7 +36,6 @@ export function MenuViewer({ menus }: { menus: MenuWithVersion[] }) {
 
       {validMenus.map((current, menuIdx) => {
         const version = current.current_version!;
-        const pdfUrl = publicUrl("menus", version.pdf_path);
         const displayTitle =
           validMenus.length > 1
             ? `${menuIdx + 1}. ${current.title}`
@@ -63,17 +63,15 @@ export function MenuViewer({ menus }: { menus: MenuWithVersion[] }) {
                 </div>
               </div>
 
-              {pdfUrl ? (
-                <a
-                  href={pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-4 text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-brand"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>PDF&apos;i Tam Ekran Aç / İndir</span>
-                </a>
-              ) : null}
+              <Link
+                href="/menu/gor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-4 text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-brand"
+              >
+                <Maximize2 className="h-4 w-4" />
+                <span>Tam Ekran Aç</span>
+              </Link>
             </div>
 
             <div className="space-y-3">

@@ -1,25 +1,39 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Tek QR ve PDF menü", () => {
-  test("/q/menu -> /qr iki seçenekli karşılama ve Menüyü Gör ayrı sayfaya açar", async ({
+  test("/q/menu -> /qr Menüyü Gör indirmeden yeni sekmede tam ekran açar", async ({
     page,
   }) => {
     await page.goto("/q/menu");
     await expect(page).toHaveURL(/\/qr$/);
 
-    await expect(page.getByTestId("qr-choice-menu")).toBeVisible();
+    const menuChoice = page.getByTestId("qr-choice-menu");
+    await expect(menuChoice).toBeVisible();
+    await expect(menuChoice).toHaveAttribute("target", "_blank");
+    await expect(menuChoice).toHaveAttribute("href", "/menu/gor");
     await expect(page.getByTestId("qr-choice-review")).toBeVisible();
 
-    await page.getByTestId("qr-choice-menu").click();
-    await expect(page).toHaveURL(/\/menu$/);
-    await expect(page.getByTestId("menu-page-container")).toBeVisible();
+    let downloaded = false;
+    const [popup] = await Promise.all([
+      page.waitForEvent("popup"),
+      menuChoice.click(),
+    ]);
+    popup.on("download", () => {
+      downloaded = true;
+    });
+    await popup.waitForLoadState("networkidle");
+    await expect(popup).toHaveURL(/\/menu\/gor$/);
+    expect(downloaded).toBe(false);
 
-    const hasPages = (await page.locator("img[alt*='Sayfa']").count()) > 0;
-    if (!hasPages) {
-      await expect(page.getByText("Menü yakında")).toBeVisible();
+    const hasFullscreen =
+      (await popup.getByTestId("fullscreen-menu-viewer").count()) > 0;
+    if (hasFullscreen) {
+      await expect(popup.getByTestId("fullscreen-menu-viewer")).toBeVisible();
+    } else {
+      await expect(popup.getByText("Menü yakında")).toBeVisible();
     }
+    await popup.close();
 
-    await page.goto("/qr");
     await page.getByTestId("qr-choice-review").click();
     await expect(page.getByTestId("qr-view-review")).toBeVisible();
     await page.getByTestId("qr-back-home").click();
