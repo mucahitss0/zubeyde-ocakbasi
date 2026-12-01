@@ -2,7 +2,7 @@
 
 - **Proje:** Zübeyde Ocakbaşı (Kurumsal site, PDF QR menü, rezervasyon, gizli müşteri değerlendirme & raporlama)
 - **Klasör:** `/Users/mucahitsaritas/.gemini/antigravity/scratch/zubeyde-ocakbasi`
-- **GitHub Deposu:** `BEKLEMEDE` (hedef: `mucahitss0/zubeyde-ocakbasi`, private)
+- **GitHub Deposu:** `mucahitss0/zubeyde-ocakbasi` (`https://github.com/mucahitss0/zubeyde-ocakbasi`, private)
 - **Supabase Project Ref:** `pgkurysxpwysqdpsqdmi` (`jztnpumssnhnirwkfhfw` bu projeye ait DEĞİLDİR, kesinlikle dokunma)
 - **Supabase URL:** `https://pgkurysxpwysqdpsqdmi.supabase.co`
 - **Vercel Projesi:** `BEKLEMEDE` (hedef: `zubeyde-ocakbasi`; `prj_BCjebBIXFVU59qorc5cHdKvg3waN` atelier-vera'ya aittir, kesinlikle dokunma)
