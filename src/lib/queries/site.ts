@@ -6,7 +6,6 @@ import type {
   GalleryImageRow,
   MenuVersionRow,
   MenuWithVersion,
-  RestaurantTableRow,
   Result,
   SiteSettingsRow,
 } from "@/types/app";
@@ -210,39 +209,6 @@ export async function getGallery(): Promise<Result<GalleryImageRow[]>> {
     return {
       ok: false,
       error: err instanceof Error ? err.message : "Galeri yüklenemedi.",
-    };
-  }
-}
-
-export async function getTables(): Promise<Result<RestaurantTableRow[]>> {
-  "use cache";
-  cacheTag("branch");
-
-  const supabase = createPublicClient();
-  if (!supabase) {
-    cacheLife("minutes");
-    return { ok: false, error: MISSING_ENV_MSG };
-  }
-
-  try {
-    const { data, error } = await supabase
-      .from("restaurant_tables")
-      .select("*")
-      .eq("is_active", true)
-      .order("sort_order", { ascending: true });
-
-    if (error) {
-      cacheLife("minutes");
-      return { ok: false, error: error.message };
-    }
-
-    cacheLife("days");
-    return { ok: true, data: data ?? [] };
-  } catch (err) {
-    cacheLife("minutes");
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : "Masalar yüklenemedi.",
     };
   }
 }
