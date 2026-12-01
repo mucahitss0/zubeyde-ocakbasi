@@ -26,7 +26,7 @@ export function MenuViewer({ menus }: { menus: MenuWithVersion[] }) {
             <a
               key={m.id}
               href={`#menu-${m.slug}`}
-              className="inline-flex min-h-[40px] items-center rounded-[6px] border border-line bg-paper px-3.5 text-xs font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:border-brand hover:bg-stone"
+              className="inline-flex min-h-[40px] items-center rounded-[6px] border border-line bg-white px-3.5 text-xs font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:border-gold hover:bg-stone"
             >
               {idx + 1}. {m.title}
             </a>
@@ -48,7 +48,7 @@ export function MenuViewer({ menus }: { menus: MenuWithVersion[] }) {
             data-testid={`menu-section-${current.slug}`}
             className="scroll-mt-32 space-y-3"
           >
-            <div className="mx-4 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-line bg-paper px-4 py-3.5 md:mx-0">
+            <div className="mx-4 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-line bg-white px-4 py-3.5 md:mx-0">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-stone text-brand">
                   <FileText className="h-5 w-5" />
@@ -67,7 +67,7 @@ export function MenuViewer({ menus }: { menus: MenuWithVersion[] }) {
                 href="/menu/gor"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-4 text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-brand"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-4 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
               >
                 <Maximize2 className="h-4 w-4" />
                 <span>Tam Ekran Aç</span>

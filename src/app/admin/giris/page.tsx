@@ -31,7 +31,7 @@ export default function AdminLoginPage() {
             <div
               role="alert"
               data-testid="admin-login-error"
-              className="border border-brand px-3.5 py-2.5 text-sm text-brand"
+              className="border border-destructive bg-destructive/5 px-3.5 py-2.5 text-sm text-destructive"
             >
               {state.error}
             </div>
@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
               className="h-11 rounded-[6px] border-line bg-paper"
             />
             {state.fieldErrors?.email?.[0] ? (
-              <p className="text-xs text-brand">{state.fieldErrors.email[0]}</p>
+              <p className="text-xs text-destructive">{state.fieldErrors.email[0]}</p>
             ) : null}
           </div>
 
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
               className="h-11 rounded-[6px] border-line bg-paper"
             />
             {state.fieldErrors?.password?.[0] ? (
-              <p className="text-xs text-brand">
+              <p className="text-xs text-destructive">
                 {state.fieldErrors.password[0]}
               </p>
             ) : null}
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
             type="submit"
             disabled={isPending}
             data-testid="admin-login-submit"
-            className="h-11 w-full rounded-[6px] bg-ink text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+            className="h-11 w-full rounded-[6px] bg-ink text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
           >
             {isPending ? "Doğrulanıyor..." : "Giriş Yap"}
           </Button>

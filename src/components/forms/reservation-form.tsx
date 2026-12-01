@@ -131,7 +131,7 @@ export function ReservationForm({
         <div
           role="alert"
           data-testid="reservation-error"
-          className="rounded-[6px] border border-brand bg-brand/5 px-4 py-3 text-sm text-brand"
+          className="rounded-[6px] border border-destructive bg-destructive/5 px-4 py-3 text-sm text-destructive"
         >
           {state.error}
         </div>
@@ -151,7 +151,7 @@ export function ReservationForm({
             className="h-11"
           />
           {state.fieldErrors?.date?.[0] ? (
-            <p className="text-xs text-brand">{state.fieldErrors.date[0]}</p>
+            <p className="text-xs text-destructive">{state.fieldErrors.date[0]}</p>
           ) : null}
         </div>
 
@@ -176,7 +176,7 @@ export function ReservationForm({
             )}
           </select>
           {isClosedDay ? (
-            <p className="text-xs text-brand">
+            <p className="text-xs text-destructive">
               Seçili tarih özel kapalı gündür.
             </p>
           ) : slots.length === 0 ? (
@@ -185,7 +185,7 @@ export function ReservationForm({
             </p>
           ) : null}
           {state.fieldErrors?.time?.[0] ? (
-            <p className="text-xs text-brand">{state.fieldErrors.time[0]}</p>
+            <p className="text-xs text-destructive">{state.fieldErrors.time[0]}</p>
           ) : null}
         </div>
 
@@ -202,7 +202,7 @@ export function ReservationForm({
             className="h-11"
           />
           {state.fieldErrors?.partySize?.[0] ? (
-            <p className="text-xs text-brand">
+            <p className="text-xs text-destructive">
               {state.fieldErrors.partySize[0]}
             </p>
           ) : null}
@@ -240,7 +240,7 @@ export function ReservationForm({
             className="h-11"
           />
           {state.fieldErrors?.guestName?.[0] ? (
-            <p className="text-xs text-brand">
+            <p className="text-xs text-destructive">
               {state.fieldErrors.guestName[0]}
             </p>
           ) : null}
@@ -257,7 +257,7 @@ export function ReservationForm({
             className="h-11"
           />
           {state.fieldErrors?.phone?.[0] ? (
-            <p className="text-xs text-brand">{state.fieldErrors.phone[0]}</p>
+            <p className="text-xs text-destructive">{state.fieldErrors.phone[0]}</p>
           ) : null}
         </div>
       </div>
@@ -289,7 +289,7 @@ export function ReservationForm({
             className="h-11"
           />
           {state.fieldErrors?.email?.[0] ? (
-            <p className="text-xs text-brand">{state.fieldErrors.email[0]}</p>
+            <p className="text-xs text-destructive">{state.fieldErrors.email[0]}</p>
           ) : null}
         </div>
       </div>
@@ -325,7 +325,7 @@ export function ReservationForm({
           </span>
         </label>
         {state.fieldErrors?.consentKvkk?.[0] ? (
-          <p className="text-xs text-brand">
+          <p className="text-xs text-destructive">
             {state.fieldErrors.consentKvkk[0]}
           </p>
         ) : null}
@@ -335,7 +335,7 @@ export function ReservationForm({
         type="submit"
         disabled={isPending || slots.length === 0 || isOverLimit}
         data-testid="res-submit"
-        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white hover:bg-ink sm:w-auto sm:px-10"
+        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863] sm:w-auto sm:px-10"
       >
         {isPending
           ? "Gönderiliyor..."

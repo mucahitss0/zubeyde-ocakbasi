@@ -348,7 +348,7 @@ export function MenuClient({
                     </div>
                   </div>
 
-                  <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand">
+                  <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]">
                     <Upload className="h-4 w-4" />
                     <span>{isUploadingThis ? "İşleniyor..." : "PDF Seç"}</span>
                     <input
@@ -533,7 +533,7 @@ export function MenuClient({
             <Button
               type="submit"
               disabled={isPending}
-              className="min-h-[40px] w-full gap-1.5 rounded-[6px] bg-brand text-xs uppercase tracking-[0.08em] text-white hover:bg-ink"
+              className="min-h-[40px] w-full gap-1.5 rounded-[6px] bg-brand text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
             >
               <Plus className="h-4 w-4" />
               <span>Menü Ekle</span>

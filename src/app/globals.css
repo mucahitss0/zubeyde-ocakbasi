@@ -23,15 +23,16 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-paper: #f6f1e9;
-  --color-ink: #1c1714;
-  --color-line: #e3d8c8;
-  --color-stone: #ede3d3;
-  --color-brand: #b3361e;
+  --color-paper: #f7f8fa;
+  --color-ink: #0a233f;
+  --color-line: #dce3ec;
+  --color-stone: #eef2f6;
+  --color-brand: #0a233f;
+  --color-gold: #8a7638;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), "Times New Roman", serif;
-  --font-heading: var(--font-fraunces), "Times New Roman", serif;
+  --font-serif: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -44,24 +45,24 @@
 
 :root {
   --radius: 6px;
-  --background: #f6f1e9;
-  --foreground: #1c1714;
-  --card: #f6f1e9;
-  --card-foreground: #1c1714;
-  --popover: #f6f1e9;
-  --popover-foreground: #1c1714;
-  --primary: #b3361e;
+  --background: #f7f8fa;
+  --foreground: #0a233f;
+  --card: #ffffff;
+  --card-foreground: #0a233f;
+  --popover: #ffffff;
+  --popover-foreground: #0a233f;
+  --primary: #0a233f;
   --primary-foreground: #ffffff;
-  --secondary: #ede3d3;
-  --secondary-foreground: #1c1714;
-  --muted: #ede3d3;
-  --muted-foreground: #6b6158;
-  --accent: #ede3d3;
-  --accent-foreground: #1c1714;
-  --destructive: #b3361e;
-  --border: #e3d8c8;
-  --input: #d2c5b2;
-  --ring: #b3361e;
+  --secondary: #eef2f6;
+  --secondary-foreground: #0a233f;
+  --muted: #eef2f6;
+  --muted-foreground: #4b5b70;
+  --accent: #eef2f6;
+  --accent-foreground: #0a233f;
+  --destructive: #b8292f;
+  --border: #dce3ec;
+  --input: #cbd5e1;
+  --ring: #0a233f;
 }
 
 @layer base {
@@ -78,14 +79,14 @@
   h1,
   h2,
   h3 {
-    @apply font-serif font-normal tracking-tight;
+    @apply font-sans font-semibold tracking-tight;
   }
   .price,
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
   :focus-visible {
-    outline: 2px solid var(--ring, #b3361e);
+    outline: 2px solid var(--ring, #0a233f);
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {

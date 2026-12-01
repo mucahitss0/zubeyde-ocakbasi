@@ -33,9 +33,9 @@ export function newReservationEmail(params: {
   return {
     subject: `Yeni Rezervasyon (${params.code}) — ${params.guestName}, ${params.partySize} kişi`,
     html: `
-      <div style="font-family: sans-serif; color: #1C1714; max-width: 560px; margin: 0 auto; padding: 24px; background: #F6F1E9; border: 1px solid #E3D8C8;">
+      <div style="font-family: sans-serif; color: #0A233F; max-width: 560px; margin: 0 auto; padding: 24px; background: #FFFFFF; border: 1px solid #DCE3EC;">
         <p style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6158; margin: 0;">${escapeHtml(params.branchName)}</p>
-        <h2 style="margin: 8px 0 16px; color: #1C1714;">Yeni Rezervasyon Talebi</h2>
+        <h2 style="margin: 8px 0 16px; color: #0A233F;">Yeni Rezervasyon Talebi</h2>
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr><td style="padding: 6px 0; color: #6B6158;">Takip Kodu:</td><td style="padding: 6px 0;"><strong>${escapeHtml(params.code)}</strong> (${statusLabel})</td></tr>
           <tr><td style="padding: 6px 0; color: #6B6158;">Misafir:</td><td style="padding: 6px 0;">${escapeHtml(params.guestName)}</td></tr>
@@ -46,7 +46,7 @@ export function newReservationEmail(params: {
           ${params.note ? `<tr><td style="padding: 6px 0; color: #6B6158;">Not:</td><td style="padding: 6px 0;">${escapeHtml(params.note)}</td></tr>` : ""}
         </table>
         <p style="margin-top: 24px;">
-          <a href="${adminUrl}" style="display: inline-block; padding: 10px 18px; background: #B3361E; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px;">Yönetim Panelinde Gör</a>
+          <a href="${adminUrl}" style="display: inline-block; padding: 10px 18px; background: #0A233F; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px;">Yönetim Panelinde Gör</a>
         </p>
       </div>
     `,
@@ -65,15 +65,15 @@ export function lowReviewEmail(params: {
   return {
     subject: `Düşük Puanlı Değerlendirme (${params.overall}/5) — ${params.branchName}`,
     html: `
-      <div style="font-family: sans-serif; color: #1C1714; max-width: 560px; margin: 0 auto; padding: 24px; background: #F6F1E9; border: 1px solid #E3D8C8;">
-        <p style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B3361E; margin: 0;">${escapeHtml(params.branchName)} · Düşük Puan Uyarısı</p>
-        <h2 style="margin: 8px 0 16px; color: #1C1714;">Genel Puan: ${params.overall} / 5</h2>
+      <div style="font-family: sans-serif; color: #0A233F; max-width: 560px; margin: 0 auto; padding: 24px; background: #FFFFFF; border: 1px solid #DCE3EC;">
+        <p style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #B8292F; margin: 0;">${escapeHtml(params.branchName)} · Düşük Puan Uyarısı</p>
+        <h2 style="margin: 8px 0 16px; color: #0A233F;">Genel Puan: ${params.overall} / 5</h2>
         ${params.tableCode ? `<p style="font-size: 14px; margin: 4px 0;"><strong>Masa:</strong> ${escapeHtml(params.tableCode)}</p>` : ""}
         ${params.guestName ? `<p style="font-size: 14px; margin: 4px 0;"><strong>Misafir:</strong> ${escapeHtml(params.guestName)}</p>` : ""}
         ${params.contact ? `<p style="font-size: 14px; margin: 4px 0;"><strong>İletişim:</strong> ${escapeHtml(params.contact)}</p>` : ""}
-        ${params.comment ? `<p style="font-size: 14px; margin: 12px 0; padding: 12px; background: #EDE3D3; border-radius: 6px;">${escapeHtml(params.comment)}</p>` : ""}
+        ${params.comment ? `<p style="font-size: 14px; margin: 12px 0; padding: 12px; background: #EEF2F6; border-radius: 6px;">${escapeHtml(params.comment)}</p>` : ""}
         <p style="margin-top: 24px;">
-          <a href="${adminUrl}" style="display: inline-block; padding: 10px 18px; background: #B3361E; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px;">Değerlendirmeyi İncele</a>
+          <a href="${adminUrl}" style="display: inline-block; padding: 10px 18px; background: #0A233F; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px;">Değerlendirmeyi İncele</a>
         </p>
       </div>
     `,
@@ -85,12 +85,12 @@ export function testEmail(branchName: string) {
   return {
     subject: `Test Bildirimi — ${branchName}`,
     html: `
-      <div style="font-family: sans-serif; color: #1C1714; max-width: 560px; margin: 0 auto; padding: 24px; background: #F6F1E9; border: 1px solid #E3D8C8;">
+      <div style="font-family: sans-serif; color: #0A233F; max-width: 560px; margin: 0 auto; padding: 24px; background: #FFFFFF; border: 1px solid #DCE3EC;">
         <p style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6158; margin: 0;">${escapeHtml(branchName)}</p>
         <h2 style="margin: 8px 0 12px;">E-posta Bildirimleri Aktif</h2>
         <p style="font-size: 14px; line-height: 1.5;">Bu e-posta, yönetim panelindeki bildirim ayarlarını doğrulamak için gönderilmiştir.</p>
         <p style="margin-top: 20px;">
-          <a href="${adminUrl}" style="display: inline-block; padding: 10px 18px; background: #1C1714; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px;">Ayarlara Dön</a>
+          <a href="${adminUrl}" style="display: inline-block; padding: 10px 18px; background: #0A233F; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px;">Ayarlara Dön</a>
         </p>
       </div>
     `,

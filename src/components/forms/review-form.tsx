@@ -102,7 +102,7 @@ export function ReviewForm({
         <div
           role="alert"
           data-testid="review-error"
-          className="rounded-[6px] border border-brand bg-brand/5 px-4 py-3 text-sm text-brand"
+          className="rounded-[6px] border border-destructive bg-destructive/5 px-4 py-3 text-sm text-destructive"
         >
           {state.error}
         </div>
@@ -180,7 +180,7 @@ export function ReviewForm({
           })}
         </div>
         {state.fieldErrors?.overall?.[0] ? (
-          <p className="text-xs text-brand">{state.fieldErrors.overall[0]}</p>
+          <p className="text-xs text-destructive">{state.fieldErrors.overall[0]}</p>
         ) : null}
       </div>
 
@@ -211,7 +211,7 @@ export function ReviewForm({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="google-review-btn"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-paper transition-colors hover:bg-brand"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
               >
                 <span>Google&apos;da Yorum Yap</span>
                 <ExternalLink className="h-4 w-4" />
@@ -421,7 +421,7 @@ export function ReviewForm({
           </span>
         </label>
         {state.fieldErrors?.consentKvkk?.[0] ? (
-          <p className="text-xs text-brand">
+          <p className="text-xs text-destructive">
             {state.fieldErrors.consentKvkk[0]}
           </p>
         ) : null}
@@ -431,7 +431,7 @@ export function ReviewForm({
         type="submit"
         disabled={isPending}
         data-testid="rev-submit"
-        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white hover:bg-ink sm:w-auto sm:px-10"
+        className="min-h-[48px] w-full rounded-[6px] bg-brand text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863] sm:w-auto sm:px-10"
       >
         {isPending
           ? "Gönderiliyor..."

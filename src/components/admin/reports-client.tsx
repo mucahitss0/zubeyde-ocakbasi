@@ -63,9 +63,9 @@ export type QrReportData = {
 };
 
 const chartConfig: ChartConfig = {
-  avg: { label: "Ortalama Puan", color: "#B3361E" },
-  count: { label: "Adet", color: "#1C1714" },
-  covers: { label: "Kişi", color: "#B3361E" },
+  avg: { label: "Ortalama Puan", color: "#8A7638" },
+  count: { label: "Adet", color: "#0A233F" },
+  covers: { label: "Kişi", color: "#8A7638" },
 };
 
 const STATUS_TR: Record<string, string> = {
@@ -272,7 +272,7 @@ export function ReportsClient({
                     <Line
                       type="monotone"
                       dataKey="avg"
-                      stroke="#B3361E"
+                      stroke="#8A7638"
                       strokeWidth={2}
                     />
                   </LineChart>
@@ -290,7 +290,7 @@ export function ReportsClient({
                   <XAxis dataKey="score" />
                   <YAxis allowDecimals={false} />
                   <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar dataKey="count" fill="#1C1714" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" fill="#0A233F" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ChartContainer>
             </div>
@@ -402,7 +402,7 @@ export function ReportsClient({
                     <XAxis dataKey="day" />
                     <YAxis allowDecimals={false} />
                     <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar dataKey="covers" fill="#B3361E" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="covers" fill="#8A7638" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ChartContainer>
               )}
@@ -469,7 +469,7 @@ export function ReportsClient({
                     <XAxis dataKey="day" />
                     <YAxis allowDecimals={false} />
                     <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar dataKey="count" fill="#1C1714" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" fill="#0A233F" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ChartContainer>
               )}

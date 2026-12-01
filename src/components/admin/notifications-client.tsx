@@ -223,7 +223,7 @@ export function NotificationsClient({
           type="submit"
           disabled={isPending}
           data-testid="save-notifications-btn"
-          className="min-h-[44px] rounded-[6px] bg-brand px-8 text-xs uppercase tracking-[0.08em] text-white hover:bg-ink"
+          className="min-h-[44px] rounded-[6px] bg-brand px-8 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
         >
           {isPending ? "Kaydediliyor..." : "Bildirim Ayarlarını Kaydet"}
         </Button>

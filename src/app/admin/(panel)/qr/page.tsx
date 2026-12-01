@@ -24,7 +24,7 @@ async function QrLoader() {
   const generalQrSvg = await QRCode.toString(generalQrUrl, {
     type: "svg",
     margin: 2,
-    color: { dark: "#1C1714", light: "#FFFFFF" },
+    color: { dark: "#0A233F", light: "#FFFFFF" },
   });
 
   return (

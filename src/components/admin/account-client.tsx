@@ -98,7 +98,7 @@ export function AccountClient({ currentEmail }: { currentEmail: string }) {
           <Button
             type="submit"
             disabled={isPending}
-            className="min-h-[44px] rounded-[6px] bg-ink px-6 text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+            className="min-h-[44px] rounded-[6px] bg-ink px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
           >
             Şifreyi Güncelle
           </Button>
@@ -128,7 +128,7 @@ export function AccountClient({ currentEmail }: { currentEmail: string }) {
           <Button
             type="submit"
             disabled={isPending}
-            className="min-h-[44px] rounded-[6px] bg-ink px-6 text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+            className="min-h-[44px] rounded-[6px] bg-ink px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
           >
             Doğrulama Bağlantısı Gönder
           </Button>

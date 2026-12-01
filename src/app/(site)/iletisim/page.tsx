@@ -71,7 +71,7 @@ async function ContactContent() {
                 href={waLink(branch.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp</span>

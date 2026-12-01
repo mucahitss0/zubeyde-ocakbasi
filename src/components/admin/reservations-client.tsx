@@ -179,7 +179,7 @@ export function ReservationsClient({
         <Dialog open={newOpen} onOpenChange={setNewOpen}>
           <DialogTrigger
             render={
-              <Button className="min-h-[44px] gap-2 rounded-[6px] bg-brand px-5 text-xs uppercase tracking-[0.08em] text-white hover:bg-ink" />
+              <Button className="min-h-[44px] gap-2 rounded-[6px] bg-brand px-5 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]" />
             }
           >
             <Plus className="h-4 w-4" />
@@ -298,7 +298,7 @@ export function ReservationsClient({
               <Button
                 type="submit"
                 disabled={isPending}
-                className="min-h-[44px] w-full rounded-[6px] bg-ink text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+                className="min-h-[44px] w-full rounded-[6px] bg-ink text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
               >
                 {isPending ? "Kaydediliyor..." : "Onaylı Olarak Ekle"}
               </Button>

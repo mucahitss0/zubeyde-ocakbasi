@@ -52,7 +52,7 @@ export function MobileActionBar({
 
         <Link
           href="/rezervasyon"
-          className="flex min-h-[52px] flex-col items-center justify-center gap-1 bg-brand text-[11px] font-medium text-white active:bg-ink"
+          className="flex min-h-[52px] flex-col items-center justify-center gap-1 bg-brand text-[11px] font-medium text-white hover:bg-[#133863] active:bg-[#133863]"
         >
           <CalendarCheck className="h-4 w-4" />
           <span>Rezervasyon</span>

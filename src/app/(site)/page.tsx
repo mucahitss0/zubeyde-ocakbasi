@@ -125,28 +125,28 @@ async function HomeContent() {
       />
 
       {/* Hero */}
-      <section className="border-b border-line bg-paper">
+      <section className="border-b border-[#16365B] bg-[#0A233F] text-white">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-6 py-14 md:grid-cols-12 md:px-12 md:py-20">
           <div className={heroImgUrl ? "md:col-span-7" : "md:col-span-9"}>
-            <p className="text-xs uppercase tracking-[0.12em] text-brand">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#D4BE7A]">
               {slogan}
             </p>
-            <h1 className="mt-4 font-serif text-4xl leading-[1.06] tracking-[-0.02em] text-ink sm:text-6xl">
+            <h1 className="mt-4 font-sans text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-6xl">
               {heroTitle}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80">
               {heroSubtitle}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/menu"
-                className="inline-flex min-h-[44px] items-center rounded-[6px] bg-brand px-7 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-ink"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] bg-white px-7 text-xs font-semibold uppercase tracking-[0.1em] text-[#0A233F] transition-colors hover:bg-[#D4BE7A] hover:text-[#0A233F]"
               >
                 Menüyü Gör
               </Link>
               <Link
                 href="/rezervasyon"
-                className="inline-flex min-h-[44px] items-center rounded-[6px] border border-ink px-7 text-xs font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] border border-white/40 px-7 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:border-white hover:bg-white/10"
               >
                 Rezervasyon Yap
               </Link>
@@ -287,7 +287,7 @@ async function HomeContent() {
                     href={waLink(branch.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>WhatsApp</span>

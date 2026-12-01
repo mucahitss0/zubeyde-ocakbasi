@@ -16,7 +16,7 @@ export function EmptyState({
   actionHref?: string;
 }) {
   return (
-    <div className="rounded-[6px] border border-line bg-paper px-6 py-16 text-center">
+    <div className="rounded-[6px] border border-line bg-white px-6 py-16 text-center">
       <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
         {eyebrow}
       </p>
@@ -51,16 +51,16 @@ export function ErrorFallback({
   return (
     <div
       role="alert"
-      className="mx-auto my-12 max-w-xl rounded-[6px] border border-line bg-paper px-6 py-12 text-center"
+      className="mx-auto my-12 max-w-xl rounded-[6px] border border-line bg-white px-6 py-12 text-center"
     >
-      <p className="text-xs uppercase tracking-[0.08em] text-brand">Hata</p>
+      <p className="text-xs uppercase tracking-[0.08em] text-destructive">Hata</p>
       <h2 className="mt-2 font-serif text-3xl text-ink">{title}</h2>
       <p className="mt-3 text-sm text-muted-foreground">{description}</p>
       <div className="mt-8 flex items-center justify-center gap-3">
         {onRetry ? (
           <Button
             onClick={onRetry}
-            className="min-h-[44px] rounded-[6px] bg-ink px-6 text-xs uppercase tracking-[0.08em] text-paper hover:bg-brand"
+            className="min-h-[44px] rounded-[6px] bg-ink px-6 text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#133863]"
           >
             Tekrar Dene
           </Button>
