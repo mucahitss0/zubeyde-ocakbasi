@@ -2,6 +2,10 @@ import { NextResponse, after, type NextRequest } from "next/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { clientHash, rpcSecret } from "@/lib/server/rpc";
 
+/**
+ * Single restaurant QR entrypoint: logs scan analytics in the background and
+ * sends every guest to `/qr` (two-choice menu & Obenan review hub).
+ */
 export async function GET(
   request: NextRequest,
   context: { params: Promise<{ kod: string }> },
@@ -13,25 +17,6 @@ export async function GET(
   const hash = await clientHash();
   const secret = rpcSecret();
   const supabase = createPublicClient();
-
-  let target = "/qr";
-
-  if (supabase && safeCode !== "menu") {
-    try {
-      const { data: table } = await supabase
-        .from("restaurant_tables")
-        .select("code")
-        .eq("code", safeCode)
-        .eq("is_active", true)
-        .maybeSingle();
-
-      if (table?.code) {
-        target = `/qr?masa=${encodeURIComponent(table.code)}`;
-      }
-    } catch {
-      target = "/qr";
-    }
-  }
 
   after(async () => {
     if (!supabase || !secret) return;
@@ -46,6 +31,6 @@ export async function GET(
     }
   });
 
-  const redirectUrl = new URL(target, request.url);
+  const redirectUrl = new URL("/qr", request.url);
   return NextResponse.redirect(redirectUrl, { status: 307 });
 }

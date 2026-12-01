@@ -368,7 +368,7 @@ export function ContentClient({
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="c-google">
-              Google Yorum Bağlantısı (Opsiyonel)
+              Google Yorum Bağlantısı (4–5 Puan Yönlendirmesi İçin)
             </Label>
             <Input
               id="c-google"

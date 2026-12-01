@@ -133,5 +133,5 @@ export async function submitReviewAction(
     }
   });
 
-  redirect("/degerlendir/tesekkurler");
+  redirect(`/degerlendir/tesekkurler?puan=${d.overall}`);
 }

@@ -18,20 +18,18 @@ type QrView = "landing" | "menu" | "review";
 
 /**
  * Single-QR landing experience: greets the guest with two primary actions
- * ("Menüyü Görüntüle" stacked PDF list vs private "Değerlendirme Yap" form).
+ * ("Menüyü Görüntüle" stacked PDF list vs Obenan-style "Değerlendirme Yap").
  */
 export function QrHubClient({
   brandName,
   slogan,
   menus,
-  tableCode,
-  tableLabel,
+  googleReviewUrl,
 }: {
   brandName: string;
   slogan: string;
   menus: MenuWithVersion[];
-  tableCode: string | null;
-  tableLabel: string | null;
+  googleReviewUrl: string | null;
 }) {
   const [view, setView] = useState<QrView>("landing");
 
@@ -55,16 +53,6 @@ export function QrHubClient({
             </h1>
             <p className="text-sm text-muted-foreground">{slogan}</p>
           </header>
-
-          {tableLabel ? (
-            <div
-              data-testid="table-banner"
-              className="rounded-[6px] border border-brand/30 bg-stone px-4 py-3 text-sm text-ink"
-            >
-              Hoş geldiniz ·{" "}
-              <strong className="text-brand">{tableLabel}</strong>
-            </div>
-          ) : null}
 
           <div className="space-y-4">
             <button
@@ -104,7 +92,7 @@ export function QrHubClient({
                     Değerlendirme Yap
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    Deneyiminizi puanlayın ve görüşünüzü yalnızca yönetim ekibimizle paylaşın.
+                    Deneyiminizi puanlayın ve görüşünüzü bizimle paylaşın.
                   </p>
                 </div>
               </div>
@@ -202,11 +190,11 @@ export function QrHubClient({
               Deneyiminizi Değerlendirin
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Paylaştığınız değerlendirmeler web sitesinde yayınlanmaz; yalnızca yönetim ekibimiz tarafından hizmet kalitemizi iyileştirmek amacıyla incelenir.
+              Görüşleriniz yalnızca yönetim ekibimiz tarafından incelenir; olumlu deneyimlerde Google yorumlarına yönlendirilirsiniz.
             </p>
           </div>
 
-          <ReviewForm tableCode={tableCode} tableLabel={tableLabel} />
+          <ReviewForm googleReviewUrl={googleReviewUrl} />
         </div>
       ) : null}
     </div>

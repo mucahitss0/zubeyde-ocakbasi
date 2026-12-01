@@ -234,11 +234,23 @@ export function ReviewsClient({
                           NPS: {r.nps}/10
                         </Badge>
                       ) : null}
+                      <Badge
+                        variant="outline"
+                        className={
+                          r.overall >= 4
+                            ? "border-emerald-700/40 text-emerald-800"
+                            : "border-brand/40 text-brand"
+                        }
+                      >
+                        {r.overall >= 4
+                          ? "4–5 Puan · Olumlu / Google"
+                          : "1–3 Puan · Gizli Telafi"}
+                      </Badge>
                       <Badge variant="outline" className="border-line">
                         {STATUS_LABELS[r.status] || r.status}
                       </Badge>
                       <span className="text-xs text-muted-foreground">
-                        {tbl ? `${tbl.label} (${tbl.area})` : "Genel / Masa Yok"}
+                        {tbl ? `${tbl.label} (${tbl.area})` : "Tek QR / Web"}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         · {formatIstanbulDateTime(r.created_at)}

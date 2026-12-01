@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import QRCode from "qrcode";
 import { requireAdminPage } from "@/lib/supabase/admin-guard";
-import { QrClient, type QrTableItem } from "@/components/admin/qr-client";
-import { AdminSkeleton, ErrorFallback } from "@/components/states/store-states";
+import { QrClient } from "@/components/admin/qr-client";
+import { AdminSkeleton } from "@/components/states/store-states";
 
 function getSiteOrigin(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3200").replace(
@@ -11,37 +11,8 @@ function getSiteOrigin(): string {
   );
 }
 
-async function makeSvg(url: string): Promise<string> {
-  return QRCode.toString(url, {
-    type: "svg",
-    margin: 2,
-    color: { dark: "#1C1714", light: "#FFFFFF" },
-  });
-}
-
 async function QrLoader() {
-  const { supabase } = await requireAdminPage();
-  const [tablesRes, branchRes] = await Promise.all([
-    supabase
-      .from("restaurant_tables")
-      .select("*")
-      .order("sort_order", { ascending: true })
-      .order("code", { ascending: true }),
-    supabase
-      .from("branches")
-      .select("areas")
-      .eq("is_primary", true)
-      .maybeSingle(),
-  ]);
-
-  if (tablesRes.error) {
-    return (
-      <ErrorFallback
-        title="Masalar yüklenemedi"
-        description={tablesRes.error.message}
-      />
-    );
-  }
+  await requireAdminPage();
 
   const siteUrl = getSiteOrigin();
   const isTempDomain =
@@ -50,15 +21,11 @@ async function QrLoader() {
     siteUrl.includes(".vercel.app");
 
   const generalQrUrl = `${siteUrl}/q/menu`;
-  const generalQrSvg = await makeSvg(generalQrUrl);
-
-  const tables: QrTableItem[] = await Promise.all(
-    (tablesRes.data ?? []).map(async (t) => {
-      const qrUrl = `${siteUrl}/q/${t.code}`;
-      const qrSvg = await makeSvg(qrUrl);
-      return { ...t, qrUrl, qrSvg };
-    }),
-  );
+  const generalQrSvg = await QRCode.toString(generalQrUrl, {
+    type: "svg",
+    margin: 2,
+    color: { dark: "#1C1714", light: "#FFFFFF" },
+  });
 
   return (
     <QrClient
@@ -66,8 +33,6 @@ async function QrLoader() {
       isTempDomain={isTempDomain}
       generalQrUrl={generalQrUrl}
       generalQrSvg={generalQrSvg}
-      tables={tables}
-      areas={branchRes.data?.areas ?? ["Salon", "Bahçe"]}
     />
   );
 }

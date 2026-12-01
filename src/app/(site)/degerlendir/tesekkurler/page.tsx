@@ -8,29 +8,40 @@ export const metadata: Metadata = {
   title: "Teşekkür Ederiz",
 };
 
-async function ThanksContent() {
-  const res = await getSiteSettings();
+type SearchParams = Promise<{ puan?: string | string[] }>;
+
+async function ThanksContent({ searchParams }: { searchParams: SearchParams }) {
+  const [sp, res] = await Promise.all([searchParams, getSiteSettings()]);
+  const rawScore = Array.isArray(sp.puan) ? sp.puan[0] : sp.puan;
+  const parsedScore = rawScore ? Number(rawScore) : NaN;
+  const isNegativeScore = !Number.isNaN(parsedScore) && parsedScore <= 3;
+
   const googleUrl = res.ok ? res.data?.google_review_url : null;
+  const showGoogleCta = Boolean(googleUrl) && !isNegativeScore;
 
   return (
     <div className="mx-auto max-w-xl rounded-[6px] border border-line bg-paper p-8 text-center">
       <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-700" />
       <h1 className="mt-4 font-serif text-4xl text-ink">Teşekkür ederiz</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Değerli görüşleriniz yönetim ekibimize iletildi. Zübeyde Ocakbaşı&apos;nı
-        tercih ettiğiniz için teşekkür eder, yine bekleriz.
+        {isNegativeScore
+          ? "Geri bildiriminiz öncelikli ve gizli olarak doğrudan işletme yöneticimize iletildi. Yaşadığınız aksaklığı telafi etmek isteriz."
+          : "Değerli görüşleriniz yönetim ekibimize iletildi. Zübeyde Ocakbaşı'nı tercih ettiğiniz için teşekkür eder, yine bekleriz."}
       </p>
 
-      {googleUrl ? (
-        <div className="mt-6 rounded-[6px] border border-line bg-stone/60 p-4">
+      {showGoogleCta && googleUrl ? (
+        <div
+          data-testid="thanks-google-cta"
+          className="mt-6 rounded-[6px] border border-emerald-700/25 bg-emerald-50/50 p-5"
+        >
           <p className="text-xs text-muted-foreground">
-            Dilerseniz deneyiminizi Google üzerinden de paylaşabilirsiniz:
+            Memnuniyetinizi Google Haritalar üzerinden paylaşarak diğer misafirlerimize de yol gösterebilirsiniz:
           </p>
           <a
             href={googleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-ink bg-paper px-5 text-xs uppercase tracking-[0.08em] text-ink hover:bg-ink hover:text-paper"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-ink px-5 text-xs font-medium uppercase tracking-[0.08em] text-paper hover:bg-brand"
           >
             <span>Google&apos;da Paylaş</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -56,11 +67,11 @@ async function ThanksContent() {
   );
 }
 
-export default function ReviewThanksPage() {
+export default function ReviewThanksPage(props: { searchParams: SearchParams }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 py-16 md:px-12">
       <Suspense fallback={null}>
-        <ThanksContent />
+        <ThanksContent searchParams={props.searchParams} />
       </Suspense>
     </div>
   );

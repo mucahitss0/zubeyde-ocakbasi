@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("QR ve PDF menü", () => {
+test.describe("Tek QR ve PDF menü", () => {
   test("/q/menu -> /qr iki seçenekli karşılama ekranı çalışır", async ({
     page,
   }) => {
@@ -27,10 +27,12 @@ test.describe("QR ve PDF menü", () => {
     ).toBeVisible();
   });
 
-  test("/q/m01 -> /qr?masa=m01 ve Masa 1 bandı", async ({ page }) => {
+  test("diğer /q/* kodları da tek ortak /qr ekranına yönlenir", async ({
+    page,
+  }) => {
     await page.goto("/q/m01");
-    await expect(page).toHaveURL(/\/qr\?masa=m01/);
-    await expect(page.getByTestId("table-banner")).toContainText("Masa 1");
+    await expect(page).toHaveURL(/\/qr$/);
+    await expect(page.getByTestId("table-banner")).toHaveCount(0);
   });
 
   test("/menu doğrudan menü sayfası açılır", async ({ page }) => {
