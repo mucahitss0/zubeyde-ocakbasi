@@ -142,10 +142,10 @@ export function QrClient({
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
           <div>
             <p className="font-medium text-brand">
-              Alan adı bağlanmadan QR basmayın
+              Geçici adres (.vercel.app) aktif
             </p>
             <p className="mt-0.5 text-muted-foreground">
-              Şu anki adres (<span className="font-mono">{siteUrl}</span>) geçici bir adrestir. Kalıcı alan adınızı bağladıktan sonra QR kodları indirip bastırın.
+              Şu anki adres (<span className="font-mono">{siteUrl}</span>) üzerinden QR kodunu hemen kullanıp test edebilirsiniz. İleride özel alan adı bağlayacaksanız toplu baskıyı alan adını bağladıktan sonra almanız önerilir.
             </p>
           </div>
         </div>
@@ -159,10 +159,13 @@ export function QrClient({
             dangerouslySetInnerHTML={{ __html: generalQrSvg }}
           />
           <div className="space-y-1.5">
-            <Badge className="bg-brand text-white">Genel Menü QR</Badge>
+            <Badge className="bg-brand text-white">Tek QR · Genel Menü</Badge>
             <h2 className="font-serif text-2xl text-ink">
-              Tüm Restoran İçin Ortak Menü QR
+              Tüm Restoran İçin Ortak QR Kodu
             </h2>
+            <p className="max-w-xl text-xs text-muted-foreground">
+              Müşteriler bu tek QR kodu okuttuğunda önce <strong>Menüyü Görüntüle</strong> ve <strong>Değerlendirme Yap</strong> seçeneklerini görür; yüklediğiniz tüm PDF menüler alt alta sıralanır.
+            </p>
             <p className="font-mono text-xs text-muted-foreground">
               {generalQrUrl}
             </p>

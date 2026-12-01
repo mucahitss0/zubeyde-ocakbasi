@@ -14,7 +14,7 @@ export async function GET(
   const secret = rpcSecret();
   const supabase = createPublicClient();
 
-  let target = "/menu";
+  let target = "/qr";
 
   if (supabase && safeCode !== "menu") {
     try {
@@ -26,10 +26,10 @@ export async function GET(
         .maybeSingle();
 
       if (table?.code) {
-        target = `/menu?masa=${encodeURIComponent(table.code)}`;
+        target = `/qr?masa=${encodeURIComponent(table.code)}`;
       }
     } catch {
-      target = "/menu";
+      target = "/qr";
     }
   }
 

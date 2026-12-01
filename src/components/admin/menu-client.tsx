@@ -235,63 +235,13 @@ export function MenuClient({
         </p>
         <h1 className="mt-1 font-serif text-3xl text-ink">Menü Yönetimi</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Yüklediğiniz PDF sayfaları mobilde hızlı açılması için otomatik olarak WebP görsele dönüştürülür ve sürüm geçmişi saklanır.
+          Yüklediğiniz PDF menüler müşteri tek QR kodu okutup &ldquo;Menüyü Görüntüle&rdquo; dediğinde sırasına göre alt alta listelenir ve mobilde hızlı açılması için WebP görsellere dönüştürülür.
         </p>
       </div>
 
-      {/* Add Menu */}
-      <form
-        onSubmit={handleCreateMenu}
-        className="grid grid-cols-1 items-end gap-4 rounded-[6px] border border-line bg-paper p-5 md:grid-cols-12"
-      >
-        <div className="space-y-1.5 md:col-span-5">
-          <Label htmlFor="menu-title">Yeni Menü Başlığı</Label>
-          <Input
-            id="menu-title"
-            required
-            placeholder="Örn. Yemek Menüsü, İçecekler"
-            value={newTitle}
-            onChange={(e) => {
-              setNewTitle(e.target.value);
-              setNewSlug(slugifyTR(e.target.value));
-            }}
-          />
-        </div>
-        <div className="space-y-1.5 md:col-span-4">
-          <Label htmlFor="menu-slug">Kısa Ad (URL)</Label>
-          <Input
-            id="menu-slug"
-            required
-            placeholder="yemek-menusu"
-            value={newSlug}
-            onChange={(e) => setNewSlug(e.target.value)}
-          />
-        </div>
-        <div className="space-y-1.5 md:col-span-1">
-          <Label htmlFor="menu-order">Sıra</Label>
-          <Input
-            id="menu-order"
-            type="number"
-            min={0}
-            value={newOrder}
-            onChange={(e) => setNewOrder(e.target.value)}
-          />
-        </div>
-        <div className="md:col-span-2">
-          <Button
-            type="submit"
-            disabled={isPending}
-            className="min-h-[40px] w-full gap-1.5 rounded-[6px] bg-brand text-xs uppercase tracking-[0.08em] text-white hover:bg-ink"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Menü Ekle</span>
-          </Button>
-        </div>
-      </form>
-
       {menus.length === 0 ? (
         <div className="rounded-[6px] border border-line bg-paper p-10 text-center text-sm text-muted-foreground">
-          Henüz menü başlığı eklenmedi. Yukarıdan ilk menüyü (ör. Ana Menü) ekleyin.
+          Henüz menü başlığı eklenmedi. Aşağıdan ilk menüyü (ör. Ana Menü) ekleyin.
         </div>
       ) : (
         <div className="space-y-6">
@@ -530,6 +480,67 @@ export function MenuClient({
           })}
         </div>
       )}
+
+      {/* Add Extra Menu PDF */}
+      <form
+        onSubmit={handleCreateMenu}
+        className="space-y-4 rounded-[6px] border border-line bg-paper p-5"
+      >
+        <div>
+          <h2 className="font-serif text-xl text-ink">
+            Ek Menü PDF&apos;i Ekle
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Birden fazla PDF menü (ör. İçecekler, Tatlılar) göstermek isterseniz buradan yeni başlık ekleyebilirsiniz; müşteriye sırasına göre alt alta görünür.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-12">
+          <div className="space-y-1.5 md:col-span-5">
+            <Label htmlFor="menu-title">Yeni Menü Başlığı</Label>
+            <Input
+              id="menu-title"
+              required
+              placeholder="Örn. İçecekler, Tatlı Menüsü"
+              value={newTitle}
+              onChange={(e) => {
+                setNewTitle(e.target.value);
+                setNewSlug(slugifyTR(e.target.value));
+              }}
+            />
+          </div>
+          <div className="space-y-1.5 md:col-span-4">
+            <Label htmlFor="menu-slug">Kısa Ad (URL)</Label>
+            <Input
+              id="menu-slug"
+              required
+              placeholder="icecekler"
+              value={newSlug}
+              onChange={(e) => setNewSlug(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1.5 md:col-span-1">
+            <Label htmlFor="menu-order">Sıra</Label>
+            <Input
+              id="menu-order"
+              type="number"
+              min={0}
+              value={newOrder}
+              onChange={(e) => setNewOrder(e.target.value)}
+            />
+          </div>
+          <div className="md:col-span-2">
+            <Button
+              type="submit"
+              disabled={isPending}
+              className="min-h-[40px] w-full gap-1.5 rounded-[6px] bg-brand text-xs uppercase tracking-[0.08em] text-white hover:bg-ink"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Menü Ekle</span>
+            </Button>
+          </div>
+        </div>
+      </form>
     </div>
   );
 }

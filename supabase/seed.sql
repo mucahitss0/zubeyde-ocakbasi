@@ -90,3 +90,10 @@ cross join (
     ('m10', 'Masa 10', 'Bahçe', 10)
 ) as t(code, label, area, sort_order)
 on conflict (code) do nothing;
+
+insert into public.menus (branch_id, slug, title, sort_order, is_active)
+select id, 'ana-menu', 'Ana Menü', 1, true
+from public.branches
+where is_primary = true
+limit 1
+on conflict (slug) do nothing;
