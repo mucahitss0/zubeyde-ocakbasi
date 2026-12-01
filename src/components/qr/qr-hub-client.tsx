@@ -8,27 +8,23 @@ import {
   BookOpen,
   MessageSquareHeart,
 } from "lucide-react";
-import type { MenuWithVersion } from "@/types/app";
-import { MenuViewer } from "@/components/menu/menu-viewer";
 import { ReviewForm } from "@/components/forms/review-form";
-import { EmptyState } from "@/components/states/store-states";
 import { Button } from "@/components/ui/button";
 
-type QrView = "landing" | "menu" | "review";
+type QrView = "landing" | "review";
 
 /**
- * Single-QR landing experience: greets the guest with two primary actions
- * ("Menüyü Görüntüle" stacked PDF list vs Obenan-style "Değerlendirme Yap").
+ * Single-QR landing experience: greets the guest with two primary actions:
+ * - "Menüyü Gör" opens `/menu` as a dedicated full-size page.
+ * - "Değerlendirme Yap" opens the Obenan-style rating/review workflow.
  */
 export function QrHubClient({
   brandName,
   slogan,
-  menus,
   googleReviewUrl,
 }: {
   brandName: string;
   slogan: string;
-  menus: MenuWithVersion[];
   googleReviewUrl: string | null;
 }) {
   const [view, setView] = useState<QrView>("landing");
@@ -55,10 +51,9 @@ export function QrHubClient({
           </header>
 
           <div className="space-y-4">
-            <button
-              type="button"
+            <Link
+              href="/menu"
               data-testid="qr-choice-menu"
-              onClick={() => switchView("menu")}
               className="group flex w-full items-center justify-between gap-4 rounded-[6px] border border-brand/40 bg-paper p-6 text-left transition-colors hover:border-brand hover:bg-stone"
             >
               <div className="flex items-center gap-4">
@@ -67,15 +62,15 @@ export function QrHubClient({
                 </div>
                 <div className="space-y-1">
                   <h2 className="font-serif text-2xl text-ink">
-                    Menüyü Görüntüle
+                    Menüyü Gör
                   </h2>
                   <p className="text-sm text-muted-foreground">
-                    Güncel menü PDF kataloglarımızı alt alta inceleyin veya indirin.
+                    Güncel menü PDF kataloglarımızı tam boyutta ayrı sayfada açın.
                   </p>
                 </div>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -109,56 +104,7 @@ export function QrHubClient({
             </Link>
           </div>
         </div>
-      ) : null}
-
-      {view === "menu" ? (
-        <div className="space-y-6" data-testid="qr-view-menu">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-            <Button
-              type="button"
-              variant="outline"
-              data-testid="qr-back-home"
-              onClick={() => switchView("landing")}
-              className="min-h-[44px] gap-2 rounded-[6px] text-xs uppercase tracking-[0.08em]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Ana Seçeneklere Dön</span>
-            </Button>
-
-            <button
-              type="button"
-              onClick={() => switchView("review")}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-brand hover:underline"
-            >
-              <MessageSquareHeart className="h-4 w-4" />
-              <span>Değerlendirme Yap</span>
-            </button>
-          </div>
-
-          <div>
-            <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
-              {brandName}
-            </p>
-            <h1 className="mt-1 font-serif text-4xl text-ink">
-              Menü PDF Kataloglarımız
-            </h1>
-          </div>
-
-          {menus.length === 0 ? (
-            <EmptyState
-              eyebrow="Dijital Menü"
-              title="Menü yakında"
-              description="Güncel menümüz hazırlanıyor. Bu arada değerlendirme bırakabilir veya rezervasyon oluşturabilirsiniz."
-              actionLabel="Rezervasyon Yap"
-              actionHref="/rezervasyon"
-            />
-          ) : (
-            <MenuViewer menus={menus} />
-          )}
-        </div>
-      ) : null}
-
-      {view === "review" ? (
+      ) : (
         <div className="space-y-6" data-testid="qr-view-review">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
             <Button
@@ -172,14 +118,13 @@ export function QrHubClient({
               <span>Ana Seçeneklere Dön</span>
             </Button>
 
-            <button
-              type="button"
-              onClick={() => switchView("menu")}
+            <Link
+              href="/menu"
               className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-ink hover:text-brand"
             >
               <BookOpen className="h-4 w-4" />
-              <span>Menüyü Görüntüle</span>
-            </button>
+              <span>Menüyü Gör</span>
+            </Link>
           </div>
 
           <div>
@@ -196,7 +141,7 @@ export function QrHubClient({
 
           <ReviewForm googleReviewUrl={googleReviewUrl} />
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
