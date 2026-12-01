@@ -9,6 +9,7 @@ insert into public.site_settings (
   hero_subtitle,
   about_short,
   about_body,
+  google_review_url,
   seo_description
 ) values (
   1,
@@ -18,6 +19,7 @@ insert into public.site_settings (
   'Zırh kıyması, mevsimlik mezeler ve ağır ateşte pişen kebaplar.',
   'Zübeyde Ocakbaşı, geleneksel ocakbaşı kültürünü sıcak bir misafirperverlikle buluşturur.',
   'Zübeyde Ocakbaşı’nda her tabak odun közünün sabrıyla hazırlanır. Günlük seçilen taze etler, mevsime göre değişen mezeler ve samimi sofra düzeniyle misafirlerimizi ağırlıyoruz.',
+  'https://share.google/6wjXYdQ4XXOt1Vf1k',
   'Zübeyde Ocakbaşı — Geleneksel ocakbaşı lezzetleri, güncel menü ve online rezervasyon.'
 ) on conflict (id) do nothing;
 
@@ -26,6 +28,7 @@ with inserted_branch as (
     slug,
     name,
     is_primary,
+    maps_link,
     opening_hours,
     reservations_enabled,
     slot_minutes,
@@ -39,6 +42,7 @@ with inserted_branch as (
     'merkez',
     'Zübeyde Ocakbaşı',
     true,
+    'https://share.google/6wjXYdQ4XXOt1Vf1k',
     '{
       "1": {"closed": false, "open": "12:00", "close": "00:00"},
       "2": {"closed": false, "open": "12:00", "close": "00:00"},
